@@ -1,0 +1,41 @@
+Step 1 
+
+1. search continuously any files available in ftp folder
+2. if file not available for 30 min sent notification mail
+3. once file available move it to C:\HABD V4\Ftp transferd file
+
+Step 2
+
+1. check the wheel temp data for all 16 wheels ( if the Jason does not have the valid data sent notification via mail)
+2. we need to push it via api for all 16 wheels in the same time  attached sample Json file below
+3.
+ },
+  "wheel_data": [
+    {
+      "axle": 1,-----------------------------axle number
+      "speed": 9.742028,--------------------- speed
+      "axle_box_temperature": 37.868708,------ wheel temperature
+      "vehicle_tag": "TS20-C1-A120",----------eg., TS20 is the train number
+      "side": "L",---------------------------- wheel side L means left R means right
+      "u_id": "TS20-C1-A120-1-L"
+    },
+    {
+      "axle": 1,
+      "speed": 9.742028,
+      "axle_box_temperature": 37.507451,
+      "vehicle_tag": "TS20-C1-A120",
+      "side": "R",
+      "u_id": "TS20-C1-A120-1-R"
+    },
+
+
+step 3
+
+1. collect require data from the Json file.
+2. sent the data into r2m via api for specific train  mentioned in the Jason
+3. create a log success file 
+4. if data not sent need failure logs also 
+
+Step 4
+
+1. need to sent yesterday report via mail in the report how many data pushed successfully how many failed and how much the success percentrage
